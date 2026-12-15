@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="540.0" spacing="12" stylesheets="@styles.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.youride.controller.FormController">
+
+    <padding>
+        <Insets bottom="18" left="24" right="24" top="18" />
+    </padding>
+
+    <Label fx:id="lblTituloFormulario" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0f4c5c;"
+           text="Registrar Medio de Transporte" />
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="165.0" />
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="320.0" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+        </rowConstraints>
+
+        <Label text="Codigo (ej. YR0013):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtCodigo" promptText="2 letras y 4 digitos" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Tipo de Transporte:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <ComboBox fx:id="cbTipo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Motorizacion:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <CheckBox fx:id="chkElectrico" style="-fx-font-weight: bold; -fx-text-fill: #0f4c5c;"
+                  text="Es Electrico (+50% sobre precio base)" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Precio Base ($):" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <TextField fx:id="txtPrecioBase" promptText="600000 a 1500000" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label text="Garantia (meses):" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <ComboBox fx:id="cbGarantia" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+        <Label text="Estado de Entrega:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+        <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+    </GridPane>
+
+    <Separator />
+    <Label style="-fx-font-weight: bold;" text="Datos del Cliente Asociado" />
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="165.0" />
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="320.0" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+        </rowConstraints>
+
+        <Label text="Cliente Existente:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <ComboBox fx:id="cbClientesExistentes" maxWidth="Infinity" promptText="Seleccione o ingrese nuevo abajo"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="RUT Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtRutCliente" promptText="12345678-9" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Nombre Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="txtNombreCliente" promptText="3 a 50 caracteres" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+    </GridPane>
+
+    <Separator />
+
+    <VBox fx:id="boxBicicleta" spacing="8" styleClass="card-panel">
+        <Label style="-fx-font-weight: bold;" text="Opciones de Bicicleta" />
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Modelo:" />
+            <ComboBox fx:id="cbModeloBicicleta" prefWidth="140.0" />
+            <CheckBox fx:id="chkForroRecambio" text="Forro de recambio (+$15.000)" />
+        </HBox>
+    </VBox>
+
+    <VBox fx:id="boxScooter" spacing="8" styleClass="card-panel">
+        <Label style="-fx-font-weight: bold;" text="Opciones de Scooter" />
+        <HBox alignment="CENTER_LEFT" spacing="16">
+            <CheckBox fx:id="chkKitSeguridad" text="Kit seguridad (+$40.000)" />
+            <CheckBox fx:id="chkBotellaAgua" text="Botella agua (+$10.000)" />
+        </HBox>
+    </VBox>
+
+    <VBox spacing="4" styleClass="summary-panel">
+        <Label fx:id="lblResumenBase" text="Precio Base: $800.000" />
+        <Label fx:id="lblResumenElectrico" style="-fx-font-weight: bold; -fx-text-fill: #0f766e;"
+               text="Recargo Electrico (+50%): $0" />
+        <Label fx:id="lblResumenAccesorios" text="Modelo y Accesorios: $0" />
+        <Separator />
+        <Label fx:id="lblPrecioFinal" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f4c5c;"
+               text="Precio Final a Pagar: $800.000" />
+    </VBox>
+
+    <HBox alignment="CENTER_RIGHT" spacing="12">
+        <Button onAction="#handleCancelar" styleClass="btn-info" text="Cancelar" />
+        <Button onAction="#handleGuardar" styleClass="btn-primary" text="Guardar" />
+    </HBox>
+</VBox>

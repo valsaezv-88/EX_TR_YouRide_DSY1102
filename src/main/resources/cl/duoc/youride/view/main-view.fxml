@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="640.0" prefWidth="1050.0" stylesheets="@styles.css"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.youride.controller.MainController">
+
+    <top>
+        <VBox spacing="4" styleClass="header-bar">
+            <Label styleClass="header-title" text="YouRide - Sistema de Gestion de Reservas y Garantias" />
+            <Label styleClass="header-subtitle" text="Bicicletas y Scooters Electricos o Tradicionales | DSY1102" />
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets bottom="16" left="20" right="20" top="16" />
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card-panel">
+                <Label text="Buscar (Codigo / RUT / Cliente):" />
+                <TextField fx:id="txtBuscar" promptText="Ej: YR0013 o 12345678-9" HBox.hgrow="ALWAYS" />
+                <Label text="Filtrar por Tipo:" />
+                <ComboBox fx:id="cbFiltroTipo" prefWidth="150.0" />
+            </HBox>
+
+            <TableView fx:id="tablaTransportes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" prefWidth="90.0" text="Codigo" />
+                    <TableColumn fx:id="colTipo" prefWidth="95.0" text="Tipo" />
+                    <TableColumn fx:id="colCondicion" prefWidth="105.0" text="Condicion" />
+                    <TableColumn fx:id="colCliente" prefWidth="210.0" text="Cliente (RUT)" />
+                    <TableColumn fx:id="colDetalle" prefWidth="210.0" text="Especificacion" />
+                    <TableColumn fx:id="colGarantia" prefWidth="85.0" text="Garantia" />
+                    <TableColumn fx:id="colEstado" prefWidth="105.0" text="Estado" />
+                    <TableColumn fx:id="colValorFinal" prefWidth="120.0" text="Valor Final" />
+                </columns>
+            </TableView>
+
+            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card-panel">
+                <Label fx:id="lblTotalRegistros" styleClass="indicator-label" text="Registros: 0" />
+                <Separator orientation="VERTICAL" />
+                <Label fx:id="lblSumaValores" styleClass="indicator-label" text="Total Ventas: $0" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#handleNuevo" styleClass="btn-primary" text="+ Nuevo Transporte" />
+                <Button onAction="#handleEditar" styleClass="btn-secondary" text="Editar" />
+                <Button onAction="#handleVerGarantia" styleClass="btn-info" text="Ver Garantia" />
+                <Button onAction="#handleEliminar" styleClass="btn-danger" text="Eliminar" />
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
