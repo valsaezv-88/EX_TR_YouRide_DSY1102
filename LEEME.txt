@@ -1,0 +1,26 @@
+YOURIDE - SISTEMA DE GESTION DE MEDIOS DE TRANSPORTE
+====================================================
+Integrantes: Valentin Saez y Benjamin Vasquez
+Asignatura: Programacion Orientada a Objetos (DSY1102)
+
+EJECUCION
+---------
+1. Ejecutar el script SQL en Oracle Cloud (scripts/youride_oracle.sql) o MySQL (scripts/youride_mysql.sql).
+2. Revisar credenciales y ruta del Wallet en cl.duoc.youride.conexion.ConexionBD.
+3. Ejecutar cl.duoc.youride.Launcher (clic derecho -> Run 'Launcher.main()').
+
+ESTRUCTURA DEL PROYECTO
+-----------------------
+cl.duoc.youride
+  Launcher, App          Arranque de la aplicacion JavaFX.
+  conexion/              ConexionBD (Oracle Cloud, Oracle Local, MySQL Local).
+  model/                 MedioTransporte, Bicicleta, Scooter, Cliente, EstadoEntrega,
+                         Garantizable, ValidacionException.
+  dao/                   ClienteDAO, ClienteDAOImpl, MedioTransporteDAO,
+                         MedioTransporteDAOImpl, PersistenciaException.
+  repository/            YouRideRepository (centraliza operaciones y reglas de negocio).
+  controller/            MainController, FormController.
+resources/cl/duoc/youride/view
+  main-view.fxml         Vista principal (Scene Builder).
+  form-view.fxml         Vista formulario registrar/editar (Scene Builder).
+  styles.css             Hoja de estilos de la aplicacion.
